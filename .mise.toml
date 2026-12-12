@@ -48,15 +48,7 @@ echo "404 page works"
 # builds and deploys main on push, so the push is the deploy and main may be ahead of origin.
 # The guard runs again after check in case check changed a file.
 [tasks.deploy]
-run = [
-  "scripts/deploy-guard.sh --allow-ahead",
-  "mise run check",
-  "scripts/deploy-guard.sh --allow-ahead",
-  "git push origin main",
-  "scripts/build-status.sh --wait",
-  "mise run verify",
-  'echo "✅ $(git rev-parse --short HEAD) is live on birdsnearme.com and verified."',
-]
+run = "site deploy birdsnearme-website --push"
 
 [tasks.deploy-status]
-run = "scripts/build-status.sh"
+run = "site status birdsnearme-website"

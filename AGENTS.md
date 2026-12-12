@@ -44,12 +44,14 @@ production; any other branch runs `wrangler preview`, which gives it a Preview U
 `--panicOnWarning` makes a deprecation fail the build rather than scroll past.
 
 **Deploy with `mise run deploy`**, never a bare `git push` to `main`.
-`scripts/deploy-guard.sh` refuses unless the branch is `main`, the tree is clean and
-`origin/main` isn't ahead. Then it runs `check`, pushes, waits for the "Workers Builds:
-birdsnearme-website" check run on the commit (`scripts/build-status.sh --wait`) and runs
-`verify`. A merged PR also deploys, since Workers Builds deploys every push to `main`. The
+It runs `site deploy birdsnearme-website --push`, dotfiles' command, so only on Gerry's Mac. Its
+guard refuses unless the tree is clean and is `main` with `origin/main` not ahead, or a
+detached HEAD at `origin/main`. Then it runs `check`, pushes, waits for the "Workers
+Builds: birdsnearme-website" check run on the commit and runs `verify`. A merged PR also deploys, since Workers Builds deploys every push to `main`. The
 rule and the list of sites are in
 [Workshop's deploy note](https://github.com/gshaw/Workshop/blob/main/Tooling/deploy.md).
+
+Bunter deploys with `mise run deploy`, from a clean `main` or a detached worktree at `origin/main`.
 
 GitHub Actions runs `mise run -c check` on pushes and PRs. It doesn't block Cloudflare.
 
