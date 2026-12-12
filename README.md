@@ -10,7 +10,7 @@ mise run dev       # https://bn.dev.gshaw.ca with live reload
 mise run check     # build, spell check, markdown lint, internal links
 ```
 
-Deploy with `mise run deploy`. It refuses unless you're on a clean `main` with nothing newer on GitHub, then checks, pushes, waits for Workers Builds and runs `mise run verify`. `mise run deploy-status` says whether `main` is live. The rule is in [Workshop's deploy note](https://github.com/gshaw/Workshop/blob/main/Tooling/deploy.md).
+Deploy with `mise run deploy`. It runs dotfiles' `site deploy`, which refuses unless you're on a clean `main` with nothing newer on GitHub or in a scratch worktree of `origin/main`, then checks, pushes, waits for Workers Builds and runs `mise run verify`. `mise run deploy-status` says whether `main` is live. The rule is in [Workshop's deploy note](https://github.com/gshaw/Workshop/blob/main/Tooling/deploy.md).
 
 ## Powered By
 
