@@ -38,7 +38,7 @@ depends = ["spell", "markdownlint", "links"]
 [tasks.verify]
 run = """
 set -e
-curl -fsS https://birdsnearme.com/ | grep -q "<title>Birds Near Me"
+curl -fsS https://birdsnearme.com/ | grep "<title>Birds Near Me" >/dev/null
 echo "birdsnearme.com is up"
 test "$(curl -s -o /dev/null -w '%{http_code}' https://birdsnearme.com/no-such-page/)" = 404
 echo "404 page works"
